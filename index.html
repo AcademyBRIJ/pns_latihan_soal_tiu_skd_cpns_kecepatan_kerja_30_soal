@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UJIAN CBT SKD - BRIJ Academy</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <!-- MathJax untuk merender rumus matematika LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Inisialisasi Tema Sebelum Render untuk Mencegah Kedipan Layar -->
+    <script>
+        (function() {
+            try {
+                const savedTheme = localStorage.getItem('brij_cbt_theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                console.warn('Gagal membaca preferensi tema dari localStorage:', e);
+            }
+        })();
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom Scrollbar untuk area soal (Mode Terang & Mode Gelap) */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        html.dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        html.dark ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        /* Custom Radio Button ala UJIAN CBT SKD */
+        .option-circle {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased select-none transition-colors duration-200">
+
+    <!-- ========================================== -->
+    <!-- 1. HALAMAN LOGIN (TAMPILAN AWAL)           -->
+    <!-- ========================================== -->
+    <div id="login-screen" class="min-h-screen flex flex-col justify-between bg-gradient-to-b from-sky-500 to-sky-700 dark:from-slate-900 dark:to-slate-950 transition-colors duration-200">
+        <!-- Top Bar Login -->
+        <div class="w-full bg-sky-600/50 dark:bg-slate-900/90 backdrop-blur-sm text-white py-3.5 px-4 sm:px-6 shadow-sm border-b border-transparent dark:border-slate-800 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="bg-white text-sky-600 font-extrabold px-3 py-1 rounded-lg text-base sm:text-lg tracking-wider shadow">
+                    BRIJ
+                </div>
+                <span class="font-semibold text-base sm:text-lg tracking-wide">BRIJ Academy</span>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="hidden sm:inline-block text-xs md:text-sm bg-sky-800/60 dark:bg-slate-800 text-sky-50 dark:text-slate-300 px-3 py-1 rounded-full border border-transparent dark:border-slate-700">
+                    Aplikasi CBT Lokal v1.0
+                </span>
+                <!-- Tombol Pengalih Mode Gelap / Mode Terang -->
+                <button type="button" onclick="toggleTheme()" aria-label="Ubah Tema Tampilan"
+                    class="theme-toggle-btn flex items-center gap-1.5 bg-white/15 hover:bg-white/25 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-white/25 dark:border-slate-700 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer shadow-xs">
+                </button>
+            </div>
+        </div>
+
+        <!-- Card Login -->
+        <div class="flex-grow flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-sky-100 dark:border-slate-800 transition-colors duration-200">
+                <div class="bg-sky-50 dark:bg-slate-800/80 border-b border-sky-100 dark:border-slate-800 p-6 text-center">
+                    <div class="w-16 h-16 bg-sky-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-slate-800 dark:text-white">Selamat Datang</h1>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Simulasi UJIAN CBT SKD</p>
+                </div>
+
+                <form id="login-form" class="p-6 space-y-4" novalidate>
+                    <!-- Input Nama Lengkap Peserta -->
+                    <div>
+                        <label for="participant-name" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap Peserta</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <input type="text" id="participant-name" required placeholder="Masukkan nama Anda..." 
+                                class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 font-medium">
+                        </div>
+                        <p id="name-error" class="hidden mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Nama lengkap peserta wajib diisi!</span>
+                        </p>
+                    </div>
+
+                    <!-- Input Password Ujian -->
+                    <div>
+                        <label for="exam-password" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Password Ujian</label>
+                        <div class="relative">
+                            <!-- Ikon Gembok -->
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <input type="password" id="exam-password" required placeholder="Masukkan password..." 
+                                class="w-full pl-10 pr-11 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 font-medium">
+                            <!-- Tombol Ikon Mata (Tampilkan / Sembunyikan Password) -->
+                            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau Sembunyikan Password"
+                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition cursor-pointer">
+                                <!-- Ikon Mata Terbuka -->
+                                <svg id="eye-open-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                <!-- Ikon Mata Tertutup -->
+                                <svg id="eye-closed-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Pesan Peringatan Password Salah -->
+                        <p id="password-error" class="hidden mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Password salah! Silakan masukkan password yang benar untuk memulai ujian.</span>
+                        </p>
+                    </div>
+
+                    <div class="bg-sky-50 dark:bg-sky-950/50 rounded-xl p-3.5 text-xs text-sky-800 dark:text-sky-200 space-y-1 border border-sky-100 dark:border-sky-800/60">
+                        <p class="font-semibold">Informasi Ujian:</p>
+                        <ul class="list-disc list-inside space-y-0.5 text-sky-700 dark:text-sky-300">
+                            <li>Jumlah Soal: <span id="info-total-soal" class="font-bold">30</span> Butir</li>
+                            <li>Waktu Pengerjaan: <span class="font-bold">35 Menit</span></li>
+                            <li>Pastikan menjawab seluruh soal sebelum waktu habis.</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-sky-500 hover:bg-sky-600 active:bg-sky-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-sky-500/30 transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                        <span>MULAI UJIAN</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center text-sky-100 dark:text-slate-400 text-xs py-4">
+            &copy; 2026 BRIJ Academy. Sistem Evaluasi Pendidikan.
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. HALAMAN UJIAN (CBT INTERFACE)           -->
+    <!-- ========================================== -->
+    <div id="exam-screen" class="hidden min-h-screen flex flex-col bg-slate-100 dark:bg-slate-950 transition-colors duration-200">
+        
+        <!-- HEADER BIRU MUDA / DARK HEADER -->
+        <header class="bg-sky-500 dark:bg-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-transparent dark:border-slate-800 transition-colors duration-200">
+            <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <!-- Brand BRIJ Academy -->
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-white text-sky-600 font-black px-2.5 py-1 rounded text-base md:text-lg shadow-sm">
+                        BRIJ
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base md:text-lg leading-tight tracking-wide">BRIJ Academy</h1>
+                        <p class="text-[11px] text-sky-100 dark:text-slate-400 hidden sm:block">UJIAN CBT SKD</p>
+                    </div>
+                </div>
+
+                <!-- Info Peserta, Timer & Pengalih Mode Gelap/Terang -->
+                <div class="flex items-center gap-2 md:gap-3.5">
+                    <!-- Nama Peserta -->
+                    <div class="flex items-center gap-2 bg-sky-600/70 dark:bg-slate-800 px-2.5 sm:px-3 py-1.5 rounded-lg border border-sky-400/50 dark:border-slate-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-sky-200 dark:text-sky-400 hidden sm:block" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                        </svg>
+                        <span id="display-name" class="text-xs md:text-sm font-semibold truncate max-w-[90px] sm:max-w-[180px]">Peserta</span>
+                    </div>
+
+                    <!-- Sisa Waktu -->
+                    <div class="flex items-center gap-1.5 sm:gap-2 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 px-2.5 sm:px-3 py-1.5 rounded-lg shadow-sm border border-transparent dark:border-slate-700 font-mono">
+                        <span class="text-[11px] font-sans font-semibold text-slate-500 dark:text-slate-400 hidden md:inline">SISA WAKTU:</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-sky-600 dark:text-sky-400 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="timer-display" class="text-xs sm:text-sm md:text-base font-bold text-sky-700 dark:text-sky-400">35:00</span>
+                    </div>
+
+                    <!-- Tombol Pengalih Mode Gelap / Mode Terang -->
+                    <button type="button" onclick="toggleTheme()" aria-label="Ubah Tema Tampilan"
+                        class="theme-toggle-btn flex items-center gap-1.5 bg-white/15 hover:bg-white/25 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-white/25 dark:border-slate-700 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer shadow-xs">
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- SUB-HEADER INFO SOAL & UKURAN FONT -->
+        <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 shadow-xs transition-colors duration-200">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs md:text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase">Soal Nomor</span>
+                    <span id="current-q-badge" class="bg-sky-500 text-white font-bold text-sm md:text-base px-3 py-0.5 rounded-md shadow-xs">1</span>
+                </div>
+                
+                <!-- Pengatur Ukuran Huruf ala UJIAN CBT SKD -->
+                <div class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    <span class="hidden sm:inline mr-1">Ukuran Font:</span>
+                    <button type="button" onclick="changeFontSize('text-sm')" class="px-2 py-1 border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 font-medium cursor-pointer transition">A-</button>
+                    <button type="button" onclick="changeFontSize('text-base')" class="px-2 py-1 border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer transition">A</button>
+                    <button type="button" onclick="changeFontSize('text-lg')" class="px-2 py-1 border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 font-bold cursor-pointer transition">A+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- KONTEN UTAMA (LAYOUT RESPONSIF: KIRI SOAL, KANAN NAVIGASI STATIS DI DESKTOP / BAWAH DI PONSEL) -->
+        <main class="flex-grow max-w-7xl w-full mx-auto p-3 md:p-6 flex flex-col lg:flex-row gap-5 items-start">
+            
+            <!-- AREA KIRI: LEMBAR SOAL & TOMBOL NAVIGASI BAWAH -->
+            <div class="w-full lg:flex-1 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[450px] transition-colors duration-200">
+                
+                <!-- Isi Pertanyaan & Pilihan Ganda -->
+                <div id="question-container" class="p-5 md:p-8 text-base leading-relaxed">
+                    <!-- Konteks Dasar untuk Soal 1–16 -->
+                    <div id="context-box" class="hidden mb-5 p-3.5 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 text-sm text-sky-900 dark:text-sky-200">
+                        <span class="font-bold block text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">Konteks Dasar (Soal 1–16):</span>
+                        Rina dapat menyelesaikan sebuah proyek dalam waktu <strong>4 hari</strong>, sedangkan Doni dapat menyelesaikan proyek yang sama dalam waktu <strong>6 hari</strong>.
+                    </div>
+
+                    <!-- Teks Soal -->
+                    <div id="question-text" class="text-slate-800 dark:text-slate-100 font-medium mb-6 whitespace-pre-line">
+                        Memuat soal...
+                    </div>
+
+                    <!-- Pilihan Ganda -->
+                    <div id="options-list" class="space-y-3">
+                        <!-- Opsi A, B, C, D, E akan di-render lewat JS -->
+                    </div>
+                </div>
+
+                <!-- TOMBOL NAVIGASI BAWAH (Sebelumnya, Ragu-ragu, Berikutnya) -->
+                <div class="bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 p-4 rounded-b-xl flex flex-wrap items-center justify-between gap-3">
+                    <!-- Tombol Soal Sebelumnya -->
+                    <button type="button" id="btn-prev" onclick="prevQuestion()" 
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-slate-600 hover:bg-slate-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 dark:disabled:text-slate-500 disabled:cursor-not-allowed text-white font-semibold py-2.5 px-4 rounded-lg text-xs md:text-sm transition shadow-xs cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Soal Sebelumnya</span>
+                    </button>
+
+                    <!-- Tombol Ragu-ragu (Kuning) -->
+                    <button type="button" id="btn-doubt" onclick="toggleDoubt()" 
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold py-2.5 px-5 rounded-lg text-xs md:text-sm transition shadow-xs border border-amber-500/30 cursor-pointer">
+                        <input type="checkbox" id="doubt-checkbox" class="w-4 h-4 accent-amber-700 pointer-events-none rounded">
+                        <span>Ragu-ragu</span>
+                    </button>
+
+                    <!-- Tombol Soal Berikutnya / Selesai -->
+                    <button type="button" id="btn-next" onclick="nextQuestion()" 
+                        class="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-sky-500 hover:bg-sky-600 text-white font-semibold py-2.5 px-5 rounded-lg text-xs md:text-sm transition shadow-xs cursor-pointer">
+                        <span id="btn-next-text">Soal Berikutnya</span>
+                        <svg id="btn-next-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AREA KANAN (DESKTOP) / BAWAH (PONSEL): DAFTAR KOTAK NOMOR SOAL STATIS -->
+            <aside class="w-full lg:w-80 lg:sticky lg:top-20 shrink-0 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 md:p-5 transition-colors duration-200">
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+                    <h2 class="font-bold text-slate-700 dark:text-slate-200 text-sm uppercase tracking-wider">Daftar Soal</h2>
+                    <span id="answered-counter" class="text-xs font-semibold bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-transparent dark:border-sky-800/50 px-2.5 py-1 rounded-full">0 / 30 Dijawab</span>
+                </div>
+
+                <!-- Grid Kotak Nomor Soal -->
+                <div id="question-grid" class="grid grid-cols-5 gap-2.5 max-h-[320px] overflow-y-auto pr-1">
+                    <!-- Kotak nomor di-render lewat JS -->
+                </div>
+
+                <!-- Legenda Warna -->
+                <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-emerald-500 inline-block shrink-0"></span>
+                        <span>Sudah Dijawab</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-amber-400 inline-block shrink-0"></span>
+                        <span>Ragu-ragu</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-white dark:bg-slate-800 border-2 border-sky-500 inline-block shrink-0"></span>
+                        <span>Sedang Dibuka</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 inline-block shrink-0"></span>
+                        <span>Belum Dijawab</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Selesai Ujian -->
+                <button type="button" onclick="confirmFinish()" 
+                    class="mt-5 w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Selesai Ujian</span>
+                </button>
+            </aside>
+
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. MODAL KONFIRMASI SELESAI                -->
+    <!-- ========================================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-transparent dark:border-slate-800 transform transition-all">
+            <div class="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">Konfirmasi Selesai Ujian</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                Apakah Anda yakin ingin mengakhiri ujian ini? Jawaban yang sudah dikirim tidak dapat diubah kembali.
+            </p>
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition">
+                    Batal
+                </button>
+                <button type="button" onclick="finishExam()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm cursor-pointer transition">
+                    Ya, Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. HALAMAN HASIL / SKOR AKHIR & PEMBAHASAN -->
+    <!-- ========================================== -->
+    <div id="result-screen" class="hidden min-h-screen bg-slate-100 dark:bg-slate-950 flex flex-col justify-between p-4 transition-colors duration-200 select-text">
+        <!-- Baris Atas Pojok Kanan: Tombol Mode Gelap / Mode Terang -->
+        <div class="w-full max-w-4xl mx-auto flex justify-end pt-1">
+            <button type="button" onclick="toggleTheme()" aria-label="Ubah Tema Tampilan"
+                class="theme-toggle-btn flex items-center gap-1.5 bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-white border border-slate-200 dark:border-slate-700 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer shadow-xs">
+            </button>
+        </div>
+
+        <!-- Kontainer Hasil & Pembahasan -->
+        <div class="flex-grow max-w-4xl w-full mx-auto my-4 space-y-6">
+            <!-- Kartu Hasil Ujian -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl max-w-lg mx-auto w-full overflow-hidden border border-slate-200 dark:border-slate-800 transition-colors duration-200">
+                <div class="bg-sky-500 dark:bg-slate-800 p-6 text-center text-white border-b border-transparent dark:border-slate-700">
+                    <span class="bg-white/20 dark:bg-sky-500/20 dark:text-sky-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">BRIJ Academy</span>
+                    <h2 class="text-2xl font-bold mt-2">Ujian Telah Selesai!</h2>
+                    <p class="text-sky-100 dark:text-slate-300 text-sm mt-1">Terima kasih telah mengikuti simulasi UJIAN CBT SKD.</p>
+                </div>
+                
+                <div class="p-6 md:p-8 text-center">
+                    <!-- Notifikasi jika waktu ujian habis otomatis -->
+                    <div id="time-up-banner" class="hidden mb-4 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-semibold px-4 py-2.5 rounded-xl">
+                        Waktu pengerjaan telah habis! Jawaban Anda telah otomatis disimpan.
+                    </div>
+
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Nama Peserta</p>
+                    <p id="result-name" class="text-xl font-bold text-slate-800 dark:text-white mb-6">-</p>
+
+                    <div class="bg-sky-50 dark:bg-sky-950/50 border border-sky-100 dark:border-sky-800/60 rounded-2xl p-6 mb-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">Nilai Akhir Anda</p>
+                        <div id="result-score" class="text-5xl font-black text-sky-600 dark:text-sky-400">0</div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 text-center mb-6">
+                        <div class="bg-emerald-50 dark:bg-emerald-950/50 p-3 rounded-xl border border-emerald-100 dark:border-emerald-800/60">
+                            <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Benar</p>
+                            <p id="result-correct" class="text-lg font-bold text-emerald-700 dark:text-emerald-300">0</p>
+                        </div>
+                        <div class="bg-rose-50 dark:bg-rose-950/50 p-3 rounded-xl border border-rose-100 dark:border-rose-800/60">
+                            <p class="text-xs text-rose-600 dark:text-rose-400 font-semibold">Salah</p>
+                            <p id="result-wrong" class="text-lg font-bold text-rose-700 dark:text-rose-300">0</p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Kosong</p>
+                            <p id="result-empty" class="text-lg font-bold text-slate-700 dark:text-slate-200">0</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <a href="#pembahasan-section" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition shadow-md cursor-pointer">
+                            Lihat Pembahasan Soal
+                        </a>
+                        <button type="button" onclick="location.reload()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-4 rounded-xl transition shadow-md cursor-pointer">
+                            Ulangi Ujian
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Pembahasan Soal -->
+            <div id="pembahasan-section" class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800 transition-colors duration-200">
+                <div class="bg-sky-500 dark:bg-slate-800 px-6 py-4 text-white border-b border-transparent dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg font-bold">Pembahasan Soal</h3>
+                        <p class="text-sky-100 dark:text-slate-300 text-xs mt-0.5">Kunci jawaban dan langkah penyelesaian seluruh soal</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs">
+                        <button type="button" id="filter-all" onclick="filterReview('all')" class="px-3 py-1.5 rounded-lg bg-white text-sky-700 font-bold cursor-pointer transition shadow-xs">Semua (30)</button>
+                        <button type="button" id="filter-wrong" onclick="filterReview('wrong')" class="px-3 py-1.5 rounded-lg bg-sky-600/80 hover:bg-sky-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-semibold cursor-pointer transition">Salah / Kosong</button>
+                    </div>
+                </div>
+
+                <div id="review-list" class="p-5 md:p-6 space-y-6 divide-y divide-slate-200 dark:divide-slate-800">
+                    <!-- Pembahasan soal di-render lewat JS -->
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-slate-400 dark:text-slate-500 text-xs py-2">
+            &copy; 2026 BRIJ Academy. Sistem Evaluasi Pendidikan.
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC                           -->
+    <!-- ========================================== -->
+    <script>
+        // ==========================================
+        // PENGATURAN MODE GELAP & MODE TERANG
+        // ==========================================
+        function updateThemeButtons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const buttons = document.querySelectorAll('.theme-toggle-btn');
+
+            const sunIcon = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span>Mode Terang</span>
+            `;
+
+            const moonIcon = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+                <span>Mode Gelap</span>
+            `;
+
+            buttons.forEach(btn => {
+                btn.innerHTML = isDark ? sunIcon : moonIcon;
+            });
+        }
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const willBeDark = !htmlEl.classList.contains('dark');
+            htmlEl.classList.toggle('dark', willBeDark);
+
+            try {
+                localStorage.setItem('brij_cbt_theme', willBeDark ? 'dark' : 'light');
+            } catch (e) {
+                console.warn('Gagal menyimpan preferensi tema:', e);
+            }
+
+            updateThemeButtons();
+        }
+
+        // Sinkronkan label & ikon tombol tema saat halaman dimuat
+        updateThemeButtons();
+
+        // ==========================================
+        // TOGGLE LIHAT / SEMBUNYIKAN PASSWORD
+        // ==========================================
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('exam-password');
+            const eyeOpen = document.getElementById('eye-open-icon');
+            const eyeClosed = document.getElementById('eye-closed-icon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeOpen.classList.add('hidden');
+                eyeClosed.classList.remove('hidden');
+            } else {
+                passwordInput.type = 'password';
+                eyeOpen.classList.remove('hidden');
+                eyeClosed.classList.add('hidden');
+            }
+        }
+
+        // BANK SOAL (30 Butir Soal TIU SKD CPNS: Perbandingan dan Kecepatan Kerja)
+        const questions = [
+            {
+                        "id": 1,
+                        "hasContext": true,
+                        "text": "Model matematika yang tepat untuk menunjukkan laju/kekuatan kerja Rina dan Doni per hari adalah ...",
+                        "options": [
+                                    "$V_{Rina} = 4$ dan $V_{Doni} = 6$",
+                                    "$V_{Rina} = \\frac{1}{4}$ dan $V_{Doni} = \\frac{1}{6}$",
+                                    "$V_{Rina} = \\frac{4}{10}$ dan $V_{Doni} = \\frac{6}{10}$",
+                                    "$V_{Rina} = 1 - \\frac{1}{4}$ dan $V_{Doni} = 1 - \\frac{1}{6}$",
+                                    "$V_{Rina} = \\frac{1}{6}$ dan $V_{Doni} = \\frac{1}{4}$"
+                        ],
+                        "correct": 1,
+                        "explanation": "Kekuatan kerja (kecepatan) dirumuskan sebagai $V = \\frac{1}{t}$. Karena Rina dapat menyelesaikan proyek dalam 4 hari dan Doni dalam 6 hari, maka $V_{Rina} = \\frac{1}{4}$ dan $V_{Doni} = \\frac{1}{6}$."
+            },
+            {
+                        "id": 2,
+                        "hasContext": true,
+                        "text": "Jika Rina bekerja sendirian selama 1 hari, bagian proyek yang dapat diselesaikannya adalah ...",
+                        "options": [
+                                    "$\\frac{1}{6}$ bagian",
+                                    "$\\frac{1}{5}$ bagian",
+                                    "$\\frac{1}{4}$ bagian",
+                                    "$\\frac{1}{3}$ bagian",
+                                    "$\\frac{1}{2}$ bagian"
+                        ],
+                        "correct": 2,
+                        "explanation": "Dalam 1 hari, bagian Rina = $1 \\times \\frac{1}{4} = \\frac{1}{4}$ bagian."
+            },
+            {
+                        "id": 3,
+                        "hasContext": true,
+                        "text": "Jika Doni bekerja sendirian selama 1 hari, bagian proyek yang dapat diselesaikannya adalah ...",
+                        "options": [
+                                    "$\\frac{1}{6}$ bagian",
+                                    "$\\frac{1}{5}$ bagian",
+                                    "$\\frac{1}{4}$ bagian",
+                                    "$\\frac{2}{6}$ bagian",
+                                    "$\\frac{5}{6}$ bagian"
+                        ],
+                        "correct": 0,
+                        "explanation": "Dalam 1 hari, bagian Doni = $1 \\times \\frac{1}{6} = \\frac{1}{6}$ bagian."
+            },
+            {
+                        "id": 4,
+                        "hasContext": true,
+                        "text": "Apabila Rina hanya mengerjakan proyek tersebut selama 1 hari lalu berhenti, sisa proyek yang belum selesai adalah ...",
+                        "options": [
+                                    "$\\frac{1}{4}$ bagian",
+                                    "$\\frac{2}{4}$ bagian",
+                                    "$\\frac{3}{4}$ bagian",
+                                    "$\\frac{4}{5}$ bagian",
+                                    "$\\frac{5}{6}$ bagian"
+                        ],
+                        "correct": 2,
+                        "explanation": "Sisa pekerjaan = $1 - \\frac{1}{4} = \\frac{3}{4}$ bagian."
+            },
+            {
+                        "id": 5,
+                        "hasContext": true,
+                        "text": "Apabila Doni hanya mengerjakan proyek tersebut selama 1 hari lalu berhenti, sisa proyek yang belum selesai adalah ...",
+                        "options": [
+                                    "$\\frac{1}{6}$ bagian",
+                                    "$\\frac{2}{6}$ bagian",
+                                    "$\\frac{3}{6}$ bagian",
+                                    "$\\frac{4}{6}$ bagian",
+                                    "$\\frac{5}{6}$ bagian"
+                        ],
+                        "correct": 4,
+                        "explanation": "Sisa pekerjaan = $1 - \\frac{1}{6} = \\frac{5}{6}$ bagian."
+            },
+            {
+                        "id": 6,
+                        "hasContext": true,
+                        "text": "Bagian proyek yang mampu diselesaikan oleh Rina jika ia bekerja selama 2 hari adalah ...",
+                        "options": [
+                                    "$\\frac{1}{4}$ bagian",
+                                    "$\\frac{1}{3}$ bagian",
+                                    "$\\frac{1}{2}$ bagian",
+                                    "$\\frac{2}{3}$ bagian",
+                                    "$\\frac{3}{4}$ bagian"
+                        ],
+                        "correct": 2,
+                        "explanation": "Dalam 2 hari, bagian Rina = $2 \\times \\frac{1}{4} = \\frac{2}{4} = \\frac{1}{2}$ bagian."
+            },
+            {
+                        "id": 7,
+                        "hasContext": true,
+                        "text": "Bagian proyek yang mampu diselesaikan oleh Doni jika ia bekerja selama 2 hari adalah ...",
+                        "options": [
+                                    "$\\frac{1}{6}$ bagian",
+                                    "$\\frac{1}{3}$ bagian",
+                                    "$\\frac{1}{2}$ bagian",
+                                    "$\\frac{2}{3}$ bagian",
+                                    "$\\frac{5}{6}$ bagian"
+                        ],
+                        "correct": 1,
+                        "explanation": "Dalam 2 hari, bagian Doni = $2 \\times \\frac{1}{6} = \\frac{2}{6} = \\frac{1}{3}$ bagian."
+            },
+            {
+                        "id": 8,
+                        "hasContext": true,
+                        "text": "Jika Rina bekerja selama 2 hari, sisa bagian proyek yang belum terselesaikan adalah ...",
+                        "options": [
+                                    "$\\frac{1}{4}$ bagian",
+                                    "$\\frac{1}{3}$ bagian",
+                                    "$\\frac{1}{2}$ bagian",
+                                    "$\\frac{2}{3}$ bagian",
+                                    "$\\frac{3}{4}$ bagian"
+                        ],
+                        "correct": 2,
+                        "explanation": "Sisa pekerjaan = $1 - \\frac{1}{2} = \\frac{1}{2}$ bagian."
+            },
+            {
+                        "id": 9,
+                        "hasContext": true,
+                        "text": "Jika Doni bekerja selama 2 hari, sisa bagian proyek yang belum terselesaikan adalah ...",
+                        "options": [
+                                    "$\\frac{1}{6}$ bagian",
+                                    "$\\frac{1}{3}$ bagian",
+                                    "$\\frac{1}{2}$ bagian",
+                                    "$\\frac{2}{3}$ bagian",
+                                    "$\\frac{5}{6}$ bagian"
+                        ],
+                        "correct": 3,
+                        "explanation": "Sisa pekerjaan = $1 - \\frac{1}{3} = \\frac{2}{3}$ bagian."
+            },
+            {
+                        "id": 10,
+                        "hasContext": true,
+                        "text": "Apabila Doni mengerjakan proyek tersebut sendirian selama 4 hari, sisa proyek yang belum selesai adalah ...",
+                        "options": [
+                                    "$\\frac{1}{6}$ bagian",
+                                    "$\\frac{1}{3}$ bagian",
+                                    "$\\frac{1}{2}$ bagian",
+                                    "$\\frac{2}{3}$ bagian",
+                                    "$\\frac{5}{6}$ bagian"
+                        ],
+                        "correct": 1,
+                        "explanation": "Selesai dalam 4 hari = $4 \\times \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3}$.\nSisa = $1 - \\frac{2}{3} = \\frac{1}{3}$ bagian."
+            },
+            {
+                        "id": 11,
+                        "hasContext": true,
+                        "text": "Jika Rina dan Doni bekerja bersama-sama selama 1 hari, bagian proyek yang dapat mereka selesaikan adalah ...",
+                        "options": [
+                                    "$\\frac{2}{10}$ bagian",
+                                    "$\\frac{5}{12}$ bagian",
+                                    "$\\frac{7}{12}$ bagian",
+                                    "$\\frac{10}{24}$ bagian",
+                                    "$\\frac{1}{2}$ bagian"
+                        ],
+                        "correct": 1,
+                        "explanation": "Gabungan 1 hari = $\\frac{1}{4} + \\frac{1}{6} = \\frac{3 + 2}{12} = \\frac{5}{12}$ bagian."
+            },
+            {
+                        "id": 12,
+                        "hasContext": true,
+                        "text": "Jika Rina dan Doni bekerja bersama-sama hanya selama 1 hari, bagian proyek yang belum selesai adalah ...",
+                        "options": [
+                                    "$\\frac{5}{12}$ bagian",
+                                    "$\\frac{6}{12}$ bagian",
+                                    "$\\frac{7}{12}$ bagian",
+                                    "$\\frac{8}{12}$ bagian",
+                                    "$\\frac{9}{12}$ bagian"
+                        ],
+                        "correct": 2,
+                        "explanation": "Sisa setelah bekerja bersama 1 hari = $1 - \\frac{5}{12} = \\frac{7}{12}$ bagian."
+            },
+            {
+                        "id": 13,
+                        "hasContext": true,
+                        "text": "Apabila Rina dan Doni bekerja bersama-sama sejak awal hingga tuntas, waktu yang dibutuhkan untuk menyelesaikan proyek tersebut adalah ...",
+                        "options": [
+                                    "2 hari",
+                                    "2,2 hari",
+                                    "2,4 hari",
+                                    "2,5 hari",
+                                    "3 hari"
+                        ],
+                        "correct": 2,
+                        "explanation": "Waktu bersama = $\\frac{1}{\\frac{5}{12}} = \\frac{12}{5} = 2,4$ hari."
+            },
+            {
+                        "id": 14,
+                        "hasContext": true,
+                        "text": "Rina dan Doni bekerja bersama-sama selama 1 hari. Jika sisa proyek kemudian dilanjutkan oleh Rina sendirian, berapa lama Rina dapat menuntaskan sisa pekerjaan tersebut?",
+                        "options": [
+                                    "$1\\frac{1}{3}$ hari",
+                                    "$1\\frac{2}{3}$ hari",
+                                    "$2\\frac{1}{3}$ hari",
+                                    "$2\\frac{2}{3}$ hari",
+                                    "$3\\frac{1}{3}$ hari"
+                        ],
+                        "correct": 2,
+                        "explanation": "Sisa pekerjaan = $\\frac{7}{12}$.\nWaktu Rina menyelesaikan sisa = $\\frac{\\frac{7}{12}}{\\frac{1}{4}} = \\frac{7}{12} \\times 4 = \\frac{7}{3} = 2\\frac{1}{3}$ hari."
+            },
+            {
+                        "id": 15,
+                        "hasContext": true,
+                        "text": "Rina dan Doni bekerja bersama-sama selama 1 hari. Jika sisa proyek kemudian dilanjutkan oleh Doni sendirian, berapa lama Doni dapat menuntaskan sisa pekerjaan tersebut?",
+                        "options": [
+                                    "2,5 hari",
+                                    "3 hari",
+                                    "3,5 hari",
+                                    "4 hari",
+                                    "4,5 hari"
+                        ],
+                        "correct": 2,
+                        "explanation": "Sisa pekerjaan = $\\frac{7}{12}$.\nWaktu Doni menyelesaikan sisa = $\\frac{\\frac{7}{12}}{\\frac{1}{6}} = \\frac{7}{12} \\times 6 = \\frac{7}{2} = 3,5$ hari."
+            },
+            {
+                        "id": 16,
+                        "hasContext": true,
+                        "text": "Rina dan Doni bekerja bersama-sama selama 1 hari, lalu sisa proyek dilanjutkan oleh Doni sendirian hingga selesai. Total waktu yang dibutuhkan sejak awal hingga proyek selesai seluruhnya adalah ...",
+                        "options": [
+                                    "3,5 hari",
+                                    "4 hari",
+                                    "4,5 hari",
+                                    "5 hari",
+                                    "5,5 hari"
+                        ],
+                        "correct": 2,
+                        "explanation": "Total waktu = $1\\text{ hari (bersama)} + 3,5\\text{ hari (Doni sendiri)} = 4,5$ hari."
+            },
+            {
+                        "id": 17,
+                        "hasContext": false,
+                        "text": "Sebuah tangki air dapat diisi penuh oleh keran A dalam waktu 3 jam, sedangkan keran B membutuhkan waktu 6 jam untuk mengisi tangki yang sama. Jika kedua keran dibuka secara bersamaan, berapa lama tangki tersebut akan terisi penuh?",
+                        "options": [
+                                    "1 jam 30 menit",
+                                    "1 jam 45 menit",
+                                    "2 jam 00 menit",
+                                    "2 jam 15 menit",
+                                    "2 jam 30 menit"
+                        ],
+                        "correct": 2,
+                        "explanation": "$\\frac{1}{t} = \\frac{1}{3} + \\frac{1}{6} = \\frac{2 + 1}{6} = \\frac{3}{6} = \\frac{1}{2} \\rightarrow t = 2\\text{ jam (2 jam 00 menit)}$."
+            },
+            {
+                        "id": 18,
+                        "hasContext": false,
+                        "text": "Tasya dapat mengetik sebuah laporan dalam waktu 3 jam, sedangkan Kevin membutuhkan waktu 5 jam. Jika mereka bekerja sama mengetik laporan tersebut, waktu yang diperlukan adalah ...",
+                        "options": [
+                                    "1 jam 45 menit",
+                                    "1 jam 52,5 menit",
+                                    "2 jam 05 menit",
+                                    "2 jam 15 menit",
+                                    "2 jam 30 menit"
+                        ],
+                        "correct": 1,
+                        "explanation": "$\\frac{1}{t} = \\frac{1}{3} + \\frac{1}{5} = \\frac{8}{15} \\rightarrow t = \\frac{15}{8}\\text{ jam} = 1\\frac{7}{8}\\text{ jam}$.\nKonversi menit: $\\frac{7}{8} \\times 60 = 52,5$ menit. Jadi, 1 jam 52,5 menit."
+            },
+            {
+                        "id": 19,
+                        "hasContext": false,
+                        "text": "Gilang dapat mengecat sebuah dinding dalam waktu 4 hari, sedangkan Fajar dapat mengecat dinding yang sama dalam waktu 5 hari. Jika mereka bekerja sama selama 1 hari, bagian dinding yang belum dicat adalah ...",
+                        "options": [
+                                    "$\\frac{9}{20}$ bagian",
+                                    "$\\frac{10}{20}$ bagian",
+                                    "$\\frac{11}{20}$ bagian",
+                                    "$\\frac{12}{20}$ bagian",
+                                    "$\\frac{15}{20}$ bagian"
+                        ],
+                        "correct": 2,
+                        "explanation": "Selesai 1 hari = $\\frac{1}{4} + \\frac{1}{5} = \\frac{9}{20}$.\nSisa = $1 - \\frac{9}{20} = \\frac{11}{20}$ bagian."
+            },
+            {
+                        "id": 20,
+                        "hasContext": false,
+                        "text": "Reza mampu merakit sebuah mesin dalam waktu 12 hari, sedangkan Putra mampu merakit mesin yang sama dalam waktu 18 hari. Jika mereka bekerja sama selama 4 hari, bagian mesin yang belum selesai dirakit adalah ...",
+                        "options": [
+                                    "$\\frac{2}{9}$ bagian",
+                                    "$\\frac{4}{9}$ bagian",
+                                    "$\\frac{5}{9}$ bagian",
+                                    "$\\frac{6}{9}$ bagian",
+                                    "$\\frac{7}{9}$ bagian"
+                        ],
+                        "correct": 1,
+                        "explanation": "Selesai 4 hari = $4 \\times \\left(\\frac{1}{12} + \\frac{1}{18}\\right) = 4 \\times \\left(\\frac{3 + 2}{36}\\right) = 4 \\times \\frac{5}{36} = \\frac{5}{9}$.\nSisa = $1 - \\frac{5}{9} = \\frac{4}{9}$ bagian."
+            },
+            {
+                        "id": 21,
+                        "hasContext": false,
+                        "text": "Citra dapat menyelesaikan jahitan dalam waktu 6 hari, sedangkan Nisa dapat menyelesaikannya dalam waktu 8 hari. Mereka bekerja bersama-sama selama 2 hari, lalu Citra sakit sehingga sisanya dikerjakan oleh Nisa sendirian. Waktu yang dibutuhkan Nisa untuk menyelesaikan sisa jahitan tersebut adalah ...",
+                        "options": [
+                                    "$2\\frac{1}{3}$ hari",
+                                    "$2\\frac{2}{3}$ hari",
+                                    "$3\\frac{1}{3}$ hari",
+                                    "$3\\frac{2}{3}$ hari",
+                                    "$4\\frac{1}{3}$ hari"
+                        ],
+                        "correct": 2,
+                        "explanation": "Selesai 2 hari = $2 \\times \\left(\\frac{1}{6} + \\frac{1}{8}\\right) = 2 \\times \\left(\\frac{4 + 3}{24}\\right) = \\frac{7}{12}$.\nSisa pekerjaan = $1 - \\frac{7}{12} = \\frac{5}{12}$.\nWaktu Nisa = $\\frac{\\frac{5}{12}}{\\frac{1}{8}} = \\frac{5}{12} \\times 8 = \\frac{10}{3} = 3\\frac{1}{3}$ hari."
+            },
+            {
+                        "id": 22,
+                        "hasContext": false,
+                        "text": "Suatu proyek dapat diselesaikan secara mandiri oleh Tono dalam 3 hari, Bima dalam 6 hari, dan Dani dalam 12 hari. Jika ketiganya bekerja secara bersama-sama, proyek tersebut akan selesai dalam waktu ...",
+                        "options": [
+                                    "$1\\frac{2}{7}$ hari",
+                                    "$1\\frac{4}{7}$ hari",
+                                    "$1\\frac{5}{7}$ hari",
+                                    "$2\\frac{1}{7}$ hari",
+                                    "$2\\frac{3}{7}$ hari"
+                        ],
+                        "correct": 2,
+                        "explanation": "$\\frac{1}{t} = \\frac{1}{3} + \\frac{1}{6} + \\frac{1}{12} = \\frac{4 + 2 + 1}{12} = \\frac{7}{12} \\rightarrow t = \\frac{12}{7} = 1\\frac{5}{7}$ hari."
+            },
+            {
+                        "id": 23,
+                        "hasContext": false,
+                        "text": "Siska dapat membuat 8 kue tart dalam waktu 2 hari, sedangkan Lani dapat membuat 15 kue tart dalam waktu 3 hari. Berapa hari waktu yang mereka butuhkan untuk membuat 36 kue tart jika bekerja bersama-sama?",
+                        "options": [
+                                    "3 hari",
+                                    "4 hari",
+                                    "5 hari",
+                                    "6 hari",
+                                    "7 hari"
+                        ],
+                        "correct": 1,
+                        "explanation": "• Kecepatan Siska = $\\frac{8}{2} = 4$ kue/hari.\n• Kecepatan Lani = $\\frac{15}{3} = 5$ kue/hari.\n• Kecepatan bersama = $4 + 5 = 9$ kue/hari.\n• Waktu untuk 36 kue = $\\frac{36}{9} = 4$ hari."
+            },
+            {
+                        "id": 24,
+                        "hasContext": false,
+                        "text": "Sebuah pekerjaan renovasi dapat diselesaikan oleh 3 tukang senior dalam waktu 8 hari, sedangkan jika dikerjakan oleh 4 tukang junior akan selesai dalam waktu 12 hari. Berapa hari pekerjaan tersebut akan selesai jika dikerjakan bersama-sama oleh 2 tukang senior dan 4 tukang junior?",
+                        "options": [
+                                    "4 hari",
+                                    "5 hari",
+                                    "6 hari",
+                                    "7 hari",
+                                    "8 hari"
+                        ],
+                        "correct": 2,
+                        "explanation": "• Kecepatan 1 senior = $\\frac{1}{3 \\times 8} = \\frac{1}{24}$. Maka 2 senior = $\\frac{2}{24} = \\frac{1}{12}$.\n• Kecepatan 1 junior = $\\frac{1}{4 \\times 12} = \\frac{1}{48}$. Maka 4 junior = $\\frac{4}{48} = \\frac{1}{12}$.\n• Gabungan = $\\frac{1}{12} + \\frac{1}{12} = \\frac{2}{12} = \\frac{1}{6} \\rightarrow t = 6$ hari."
+            },
+            {
+                        "id": 25,
+                        "hasContext": false,
+                        "text": "Sebuah pesanan pakaian jika dikerjakan oleh 3 penjahit pria selesai dalam waktu 4 hari. Jika dikerjakan oleh 4 penjahit wanita dapat selesai dalam waktu 6 hari. Berapa hari yang dibutuhkan untuk menyelesaikan 5 pesanan pakaian sejenis jika dikerjakan bersama-sama oleh 2 penjahit pria dan 2 penjahit wanita?",
+                        "options": [
+                                    "12 hari",
+                                    "15 hari",
+                                    "18 hari",
+                                    "20 hari",
+                                    "24 hari"
+                        ],
+                        "correct": 3,
+                        "explanation": "• Kecepatan 1 pria = $\\frac{1}{3 \\times 4} = \\frac{1}{12}$. Maka 2 pria = $\\frac{2}{12} = \\frac{1}{6}$.\n• Kecepatan 1 wanita = $\\frac{1}{4 \\times 6} = \\frac{1}{24}$. Maka 2 wanita = $\\frac{2}{24} = \\frac{1}{12}$.\n• Gabungan untuk 1 pekerjaan = $\\frac{1}{6} + \\frac{1}{12} = \\frac{3}{12} = \\frac{1}{4}$ (selesai 4 hari untuk 1 pesanan).\n• Untuk 5 pesanan = $5 \\times 4 = 20$ hari."
+            },
+            {
+                        "id": 26,
+                        "hasContext": false,
+                        "text": "Untuk mengaspal jalan sepanjang 4 km dalam waktu 5 hari diperlukan 8 pekerja. Berapa jumlah pekerja yang diperlukan untuk mengaspal jalan sepanjang 6 km dalam waktu 5 hari?",
+                        "options": [
+                                    "10 orang",
+                                    "12 orang",
+                                    "14 orang",
+                                    "16 orang",
+                                    "18 orang"
+                        ],
+                        "correct": 1,
+                        "explanation": "Karena waktu sama (5 hari), gunakan perbandingan senilai antara panjang jalan dan pekerja:\n$\\frac{4\\text{ km}}{6\\text{ km}} = \\frac{8\\text{ orang}}{x} \\rightarrow x = \\frac{6 \\times 8}{4} = 12$ orang."
+            },
+            {
+                        "id": 27,
+                        "hasContext": false,
+                        "text": "Pembangunan sebuah pos ronda dapat diselesaikan oleh 10 pekerja selama 18 hari. Jika mandor ingin proyek tersebut selesai dalam waktu 15 hari, jumlah pekerja yang diperlukan adalah ...",
+                        "options": [
+                                    "11 orang",
+                                    "12 orang",
+                                    "13 orang",
+                                    "14 orang",
+                                    "15 orang"
+                        ],
+                        "correct": 1,
+                        "explanation": "Perbandingan berbalik nilai:\n$10 \\times 18 = x \\times 15 \\rightarrow x = \\frac{180}{15} = 12$ orang."
+            },
+            {
+                        "id": 28,
+                        "hasContext": false,
+                        "text": "Suatu pekerjaan dapat diselesaikan oleh 15 orang pekerja dalam waktu 12 hari. Jika pekerjaan tersebut ditargetkan selesai dalam waktu 9 hari, banyaknya pekerja tambahan yang harus direkrut adalah ...",
+                        "options": [
+                                    "3 orang",
+                                    "4 orang",
+                                    "5 orang",
+                                    "6 orang",
+                                    "7 orang"
+                        ],
+                        "correct": 2,
+                        "explanation": "Perbandingan berbalik nilai:\n$15 \\times 12 = x \\times 9 \\rightarrow x = \\frac{180}{9} = 20$ orang.\nTambahan pekerja = $20 - 15 = 5$ orang."
+            },
+            {
+                        "id": 29,
+                        "hasContext": false,
+                        "text": "Sebanyak 18 unit lemari dapat dirakit oleh 3 orang tukang dalam waktu 4 hari. Berapa unit lemari yang dapat dirakit oleh 5 orang tukang dalam waktu 6 hari?",
+                        "options": [
+                                    "35 unit",
+                                    "40 unit",
+                                    "45 unit",
+                                    "50 unit",
+                                    "55 unit"
+                        ],
+                        "correct": 2,
+                        "explanation": "Gunakan rumus perbandingan beban kerja $\\frac{O_1 \\times W_1}{H_1} = \\frac{O_2 \\times W_2}{H_2}$ (O = Orang, W = Waktu, H = Hasil):\n$\\frac{3 \\times 4}{18} = \\frac{5 \\times 6}{H_2} \\rightarrow \\frac{12}{18} = \\frac{30}{H_2} \\rightarrow \\frac{2}{3} = \\frac{30}{H_2} \\rightarrow H_2 = \\frac{30 \\times 3}{2} = 45$ unit."
+            },
+            {
+                        "id": 30,
+                        "hasContext": false,
+                        "text": "Sebuah proyek desain interior jika dikerjakan oleh 2 desainer senior selesai dalam waktu 6 hari. Proyek yang sama jika dikerjakan oleh 3 desainer junior dapat selesai dalam waktu 8 hari. Berapa hari yang dibutuhkan untuk menyelesaikan 4 proyek desain interior sejenis jika dikerjakan secara bersama-sama oleh 1 desainer senior dan 2 desainer junior?",
+                        "options": [
+                                    "20 hari",
+                                    "22 hari",
+                                    "24 hari",
+                                    "26 hari",
+                                    "28 hari"
+                        ],
+                        "correct": 2,
+                        "explanation": "• Laju 1 desainer senior = $\\frac{1}{2 \\times 6} = \\frac{1}{12}$ bagian proyek/hari.\n• Laju 1 desainer junior = $\\frac{1}{3 \\times 8} = \\frac{1}{24}$ bagian proyek/hari. Maka 2 desainer junior = $\\frac{2}{24} = \\frac{1}{12}$ bagian proyek/hari.\n• Laju gabungan (1 senior + 2 junior) = $\\frac{1}{12} + \\frac{1}{12} = \\frac{2}{12} = \\frac{1}{6}$ bagian proyek/hari (1 proyek selesai dalam 6 hari).\n• Total waktu untuk 4 proyek sejenis = $4 \\times 6\\text{ hari} = 24$ hari."
+            }
+];
+
+        // STATE APLIKASI
+        let currentIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null); // Menyimpan index pilihan (0, 1, 2, 3, 4)
+        let doubtStatus = new Array(questions.length).fill(false); // Menyimpan status ragu-ragu (true/false)
+        let timeLeft = 35 * 60; // 35 menit dalam detik
+        let timerInterval = null;
+        let participantName = "";
+
+        // INISIALISASI AWAL
+        document.getElementById('info-total-soal').textContent = questions.length;
+
+        function renderMath(elements) {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise(elements).catch((err) => console.warn('MathJax error:', err));
+            }
+        }
+
+        // Bersihkan pesan error saat pengguna mengetik ulang
+        document.getElementById('participant-name').addEventListener('input', function() {
+            document.getElementById('name-error').classList.add('hidden');
+            this.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/30');
+        });
+
+        document.getElementById('exam-password').addEventListener('input', function() {
+            document.getElementById('password-error').classList.add('hidden');
+            this.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/30');
+        });
+
+        // HANDLE LOGIN & VALIDASI PASSWORD ("pns")
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInputEl = document.getElementById('participant-name');
+            const passwordInputEl = document.getElementById('exam-password');
+            const nameErrorEl = document.getElementById('name-error');
+            const passwordErrorEl = document.getElementById('password-error');
+
+            const inputName = nameInputEl.value.trim();
+            const inputPassword = passwordInputEl.value;
+
+            let isValid = true;
+
+            if (!inputName) {
+                nameErrorEl.classList.remove('hidden');
+                nameInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/30');
+                if (isValid) nameInputEl.focus();
+                isValid = false;
+            }
+
+            if (inputPassword !== 'pns') {
+                passwordErrorEl.classList.remove('hidden');
+                passwordInputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/30');
+                if (isValid) passwordInputEl.focus();
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            participantName = inputName;
+            document.getElementById('display-name').textContent = participantName;
+
+            // Pindah tampilan dari Login ke Ujian
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.remove('hidden');
+
+            startTimer();
+            updateAnsweredCounter();
+            renderQuestionGrid();
+            loadQuestion(0);
+        });
+
+        // TIMER HITUNG MUNDUR
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            const timerEl = document.getElementById('timer-display');
+            timerEl.textContent = formatted;
+
+            // Ubah warna jadi merah jika sisa waktu di bawah 1 menit
+            if (timeLeft < 60) {
+                timerEl.classList.remove('text-sky-700', 'dark:text-sky-400');
+                timerEl.classList.add('text-rose-600', 'dark:text-rose-400');
+            }
+        }
+
+        // MUAT SOAL BERDASARKAN INDEX
+        function loadQuestion(index) {
+            currentIndex = index;
+            const q = questions[index];
+
+            // Update badge nomor soal
+            document.getElementById('current-q-badge').textContent = index + 1;
+
+            // Tampilkan / Sembunyikan Konteks Dasar untuk Soal 1-16
+            const contextBox = document.getElementById('context-box');
+            if (q.hasContext) {
+                contextBox.classList.remove('hidden');
+            } else {
+                contextBox.classList.add('hidden');
+            }
+
+            document.getElementById('question-text').textContent = q.text;
+
+            // Render Pilihan Ganda (A, B, C, D, E)
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            q.options.forEach((optText, optIndex) => {
+                const isSelected = userAnswers[index] === optIndex;
+                
+                const optionBtn = document.createElement('div');
+                optionBtn.onclick = () => selectOption(optIndex);
+                optionBtn.className = `flex items-start gap-3.5 p-3.5 rounded-xl border-2 cursor-pointer transition-all ${
+                    isSelected 
+                    ? 'border-sky-500 bg-sky-50/70 dark:bg-sky-950/60 dark:border-sky-400 shadow-xs' 
+                    : 'border-slate-200 dark:border-slate-700/80 hover:border-sky-300 dark:hover:border-sky-600 hover:bg-slate-50 dark:hover:bg-slate-800/70'
+                }`;
+
+                optionBtn.innerHTML = `
+                    <div class="option-circle w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ${
+                        isSelected 
+                        ? 'bg-sky-500 text-white' 
+                        : 'bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300'
+                    }">
+                        ${letters[optIndex]}
+                    </div>
+                    <div class="text-slate-700 dark:text-slate-200 ${isSelected ? 'font-semibold text-slate-900 dark:text-white' : ''}">
+                        ${optText}
+                    </div>
+                `;
+                optionsList.appendChild(optionBtn);
+            });
+
+            renderMath([document.getElementById('question-container')]);
+
+            // Update Checkbox Ragu-ragu
+            document.getElementById('doubt-checkbox').checked = doubtStatus[index];
+
+            // Update Tombol Sebelumnya & Berikutnya
+            document.getElementById('btn-prev').disabled = (index === 0);
+            
+            const btnNextText = document.getElementById('btn-next-text');
+            const btnNext = document.getElementById('btn-next');
+            if (index === questions.length - 1) {
+                btnNextText.textContent = "Selesai Ujian";
+                btnNext.classList.remove('bg-sky-500', 'hover:bg-sky-600');
+                btnNext.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                btnNext.onclick = confirmFinish;
+            } else {
+                btnNextText.textContent = "Soal Berikutnya";
+                btnNext.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                btnNext.classList.add('bg-sky-500', 'hover:bg-sky-600');
+                btnNext.onclick = nextQuestion;
+            }
+
+            renderQuestionGrid();
+        }
+
+        // PILIH JAWABAN
+        function selectOption(optIndex) {
+            userAnswers[currentIndex] = optIndex;
+            loadQuestion(currentIndex);
+            updateAnsweredCounter();
+        }
+
+        // TOGGLE RAGU-RAGU
+        function toggleDoubt() {
+            doubtStatus[currentIndex] = !doubtStatus[currentIndex];
+            document.getElementById('doubt-checkbox').checked = doubtStatus[currentIndex];
+            renderQuestionGrid();
+        }
+
+        // NAVIGASI SEBELUMNYA & BERIKUTNYA
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                loadQuestion(currentIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                loadQuestion(currentIndex + 1);
+            }
+        }
+
+        // RENDER DAFTAR KOTAK NOMOR SOAL
+        function renderQuestionGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+                btn.onclick = () => loadQuestion(idx);
+
+                // Tentukan warna kotak sesuai status:
+                // Prioritas: Ragu-ragu (Kuning) -> Sudah Dijawab (Hijau) -> Belum Dijawab (Abu/Gelap)
+                let colorClasses = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700";
+                
+                if (doubtStatus[idx]) {
+                    colorClasses = "bg-amber-400 text-slate-900 border border-amber-500 font-bold";
+                } else if (userAnswers[idx] !== null) {
+                    colorClasses = "bg-emerald-500 dark:bg-emerald-600 text-white border border-emerald-600 dark:border-emerald-500 font-bold";
+                }
+
+                // Indikator soal yang sedang aktif dibuka
+                let activeRing = (idx === currentIndex) ? "ring-2 ring-offset-2 ring-sky-500 dark:ring-offset-slate-900 scale-105" : "";
+
+                btn.className = `h-10 rounded-lg text-sm font-semibold transition-all flex items-center justify-center cursor-pointer ${colorClasses} ${activeRing}`;
+                grid.appendChild(btn);
+            });
+        }
+
+        // UPDATE COUNTER SOAL TERJAWAB
+        function updateAnsweredCounter() {
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            document.getElementById('answered-counter').textContent = `${answeredCount} / ${questions.length} Dijawab`;
+        }
+
+        // UBAH UKURAN FONT SOAL
+        function changeFontSize(sizeClass) {
+            const container = document.getElementById('question-container');
+            container.classList.remove('text-sm', 'text-base', 'text-lg');
+            container.classList.add(sizeClass);
+        }
+
+        // KONFIRMASI SELESAI UJIAN
+        function confirmFinish() {
+            const unansweredCount = userAnswers.filter(ans => ans === null).length;
+            const doubtCount = doubtStatus.filter(d => d === true).length;
+            const msgEl = document.getElementById('confirm-message');
+
+            if (unansweredCount > 0 || doubtCount > 0) {
+                msgEl.innerHTML = `Masih terdapat <strong class="text-rose-600 dark:text-rose-400">${unansweredCount} soal belum dijawab</strong> dan <strong class="text-amber-600 dark:text-amber-400">${doubtCount} soal ragu-ragu</strong>.<br><br>Apakah Anda yakin tetap ingin menyelesaikan ujian sekarang?`;
+            } else {
+                msgEl.textContent = "Semua soal telah dijawab. Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil?";
+            }
+
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        // SELESAI UJIAN & HITUNG SKOR + TAMPILKAN PEMBAHASAN
+        function finishExam(isTimeUp = false) {
+            clearInterval(timerInterval);
+            closeConfirmModal();
+
+            let correct = 0;
+            let wrong = 0;
+            let empty = 0;
+
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === null) {
+                    empty++;
+                } else if (userAnswers[idx] === q.correct) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const score = Math.round((correct / questions.length) * 100);
+
+            // Tampilkan Halaman Hasil
+            document.getElementById('exam-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (isTimeUp) {
+                document.getElementById('time-up-banner').classList.remove('hidden');
+            }
+
+            document.getElementById('result-name').textContent = participantName;
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-correct').textContent = correct;
+            document.getElementById('result-wrong').textContent = wrong;
+            document.getElementById('result-empty').textContent = empty;
+
+            renderReviewList('all');
+        }
+
+        // FILTER PEMBAHASAN
+        function filterReview(mode) {
+            const btnAll = document.getElementById('filter-all');
+            const btnWrong = document.getElementById('filter-wrong');
+
+            if (mode === 'all') {
+                btnAll.className = "px-3 py-1.5 rounded-lg bg-white text-sky-700 font-bold cursor-pointer transition shadow-xs";
+                btnWrong.className = "px-3 py-1.5 rounded-lg bg-sky-600/80 hover:bg-sky-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-semibold cursor-pointer transition";
+            } else {
+                btnWrong.className = "px-3 py-1.5 rounded-lg bg-rose-500 text-white font-bold cursor-pointer transition shadow-xs";
+                btnAll.className = "px-3 py-1.5 rounded-lg bg-sky-600/80 hover:bg-sky-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-semibold cursor-pointer transition";
+            }
+
+            renderReviewList(mode);
+        }
+
+        // RENDER PEMBAHASAN SOAL
+        function renderReviewList(filterMode = 'all') {
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            let count = 0;
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+                const isEmpty = userAns === null;
+
+                if (filterMode === 'wrong' && isCorrect) return;
+                count++;
+
+                let statusBadge = '';
+                if (isEmpty) {
+                    statusBadge = `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Kosong</span>`;
+                } else if (isCorrect) {
+                    statusBadge = `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Benar</span>`;
+                } else {
+                    statusBadge = `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Salah</span>`;
+                }
+
+                let optionsHtml = '';
+                q.options.forEach((optText, optIdx) => {
+                    const isThisCorrect = optIdx === q.correct;
+                    const isThisUser = optIdx === userAns;
+
+                    let optClass = "border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300";
+                    let badgeText = "";
+
+                    if (isThisCorrect) {
+                        optClass = "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold";
+                        badgeText = `<span class="ml-auto text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/70 px-2 py-0.5 rounded">Kunci Jawaban</span>`;
+                    } else if (isThisUser && !isThisCorrect) {
+                        optClass = "border-rose-500 bg-rose-50/70 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 font-semibold";
+                        badgeText = `<span class="ml-auto text-[11px] font-bold text-rose-700 dark:text-rose-400 bg-rose-100 dark:bg-rose-900/70 px-2 py-0.5 rounded">Jawaban Anda</span>`;
+                    }
+
+                    optionsHtml += `
+                        <div class="flex flex-wrap items-center gap-2.5 px-3.5 py-2.5 rounded-xl border ${optClass} text-sm">
+                            <span class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
+                                isThisCorrect ? 'bg-emerald-500 text-white' : (isThisUser ? 'bg-rose-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300')
+                            }">${letters[optIdx]}</span>
+                            <span>${optText}</span>
+                            ${badgeText}
+                        </div>
+                    `;
+                });
+
+                const contextHtml = q.hasContext
+                    ? `<div class="text-xs text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-800/60 px-3 py-2 rounded-lg mb-2.5"><strong>Konteks Dasar:</strong> Rina dapat menyelesaikan sebuah proyek dalam waktu 4 hari, sedangkan Doni dapat menyelesaikan proyek yang sama dalam waktu 6 hari.</div>`
+                    : '';
+
+                const item = document.createElement('div');
+                item.className = "pt-6 first:pt-0";
+                item.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="bg-sky-500 text-white font-bold text-xs px-3 py-1 rounded-md">Soal Nomor ${q.id}</span>
+                        ${statusBadge}
+                    </div>
+                    ${contextHtml}
+                    <p class="text-slate-800 dark:text-slate-100 font-medium text-sm md:text-base mb-3.5 leading-relaxed">${q.text}</p>
+                    <div class="space-y-2 mb-4">
+                        ${optionsHtml}
+                    </div>
+                    <div class="bg-sky-50 dark:bg-slate-800/80 border border-sky-100 dark:border-slate-700 rounded-xl p-4 text-sm">
+                        <p class="font-bold text-sky-700 dark:text-sky-400 text-xs uppercase tracking-wider mb-1.5">Pembahasan (Kunci: ${letters[q.correct]}):</p>
+                        <div class="text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${q.explanation}</div>
+                    </div>
+                `;
+                reviewList.appendChild(item);
+            });
+
+            if (count === 0) {
+                reviewList.innerHTML = `
+                    <div class="text-center py-8 text-slate-500 dark:text-slate-400 text-sm">
+                        Tidak ada soal yang salah atau kosong. Semua jawaban Anda benar!
+                    </div>
+                `;
+            }
+
+            renderMath([reviewList]);
+        }
+    </script>
+</body>
+</html>
